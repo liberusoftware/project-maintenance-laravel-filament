@@ -2,7 +2,7 @@
   "name": "module-maintenance-procurement-api",
   "display_name": "Maintenance Procurement API",
   "description": "Sanctum-protected procurement request API adapter.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Modules\\Maintenance\\Procurement\\Api\\ProcurementApiServiceProvider",
   "requires": {

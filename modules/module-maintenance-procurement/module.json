@@ -2,7 +2,7 @@
   "name": "module-maintenance-procurement",
   "display_name": "Maintenance Procurement",
   "description": "Tenant-scoped suppliers, requests, approvals, purchase orders, receipts, returns, and cost allocation.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "capability",
   "provider": "Liberu\\Modules\\Maintenance\\Procurement\\ProcurementServiceProvider",
   "requires": {

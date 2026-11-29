@@ -2,7 +2,7 @@
   "name": "module-maintenance-inventory-api",
   "display_name": "Maintenance Inventory API",
   "description": "Sanctum-protected stock inventory API adapter.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Modules\\Maintenance\\Inventory\\Api\\InventoryApiServiceProvider",
   "requires": {

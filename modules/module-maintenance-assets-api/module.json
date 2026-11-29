@@ -2,7 +2,7 @@
   "name": "module-maintenance-assets-api",
   "display_name": "Maintenance Assets API",
   "description": "Sanctum-protected API adapter for tenant-owned assets, meters, meter readings, identifiers, history, and sensor health.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Modules\\Maintenance\\Assets\\Api\\AssetsApiServiceProvider",
   "requires": {

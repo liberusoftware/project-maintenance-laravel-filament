@@ -2,7 +2,7 @@
   "name": "module-maintenance-portals-filament",
   "display_name": "Maintenance Portals filament",
   "description": "Portals filament presentation adapter.",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "category": "presentation",
   "provider": "Liberu\\Modules\\Maintenance\\Portals\\Filament\\PortalsFilamentServiceProvider",
   "requires": {

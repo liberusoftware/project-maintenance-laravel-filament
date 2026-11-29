@@ -11,8 +11,21 @@
     "liberusoftware/module-manager": "^1.0",
     "liberusoftware/organizations-teams": "^1.0"
   },
-  "autoload": { "psr-4": { "Liberu\\Modules\\Maintenance\\Documents\\": "src/" } },
-  "config": { "allow-plugins": { "pestphp/pest-plugin": true } },
-  "extra": { "liberu": { "name": "module-maintenance-documents", "provider": "Liberu\\Modules\\Maintenance\\Documents\\DocumentsServiceProvider" } },
+  "autoload": {
+    "psr-4": {
+      "Liberu\\Modules\\Maintenance\\Documents\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "extra": {
+    "liberu": {
+      "name": "module-maintenance-documents",
+      "provider": "Liberu\\Modules\\Maintenance\\Documents\\DocumentsServiceProvider"
+    }
+  },
   "version": "0.1.0"
 }

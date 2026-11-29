@@ -2,7 +2,7 @@
   "name": "module-maintenance-work-orders-api",
   "display_name": "Maintenance Work Orders API",
   "description": "Sanctum-protected work orders API adapter.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Modules\\Maintenance\\WorkOrders\\Api\\WorkOrdersApiServiceProvider",
   "requires": {

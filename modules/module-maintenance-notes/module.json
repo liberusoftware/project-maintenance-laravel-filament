@@ -6,8 +6,21 @@
   "version": "0.1.0",
   "category": "capability",
   "provider": "Liberu\\Modules\\Maintenance\\Notes\\NotesServiceProvider",
-  "requires": { "php": "^8.5", "laravel": "^13.0", "packages": { "liberusoftware/module-manager": "^1.0", "liberusoftware/organizations-teams": "^1.0" } },
-  "capabilities": ["maintenance.notes"],
+  "requires": {
+    "php": "^8.5",
+    "laravel": "^13.0",
+    "packages": {
+      "liberusoftware/module-manager": "^1.0",
+      "liberusoftware/organizations-teams": "^1.0"
+    }
+  },
+  "capabilities": [
+    "maintenance.notes"
+  ],
   "default_enabled": true,
-  "features": ["Tenant-scoped notes", "Record association", "CRUD"]
+  "features": [
+    "Tenant-scoped notes",
+    "Record association",
+    "CRUD"
+  ]
 }

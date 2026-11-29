@@ -134,16 +134,18 @@ final class InspectionController extends Controller
         return response()->json(['data' => $this->resource($complete->handle((int) $inspection->team_id, $inspection, $data['outcome']))]);
     }
 
-    public function sign(Request $request, Inspection $inspection, SignInspection $sign): JsonResponse
+    public function sign(Request $request, string $inspection, SignInspection $sign): JsonResponse
     {
+        $inspection = $this->inspectionForCurrentTeam($request, $inspection);
         $this->authorizeRecord($request, $inspection, 'update');
         $data = $request->validate(['signature' => ['required', 'string', 'max:10000']]);
 
         return response()->json(['data' => $this->resource($sign->handle((int) $inspection->team_id, $inspection, $data['signature']))]);
     }
 
-    public function issueCertificate(Request $request, Inspection $inspection, IssueInspectionCertificate $issue): JsonResponse
+    public function issueCertificate(Request $request, string $inspection, IssueInspectionCertificate $issue): JsonResponse
     {
+        $inspection = $this->inspectionForCurrentTeam($request, $inspection);
         $this->authorizeRecord($request, $inspection, 'update');
         $data = $request->validate(['certificate' => ['required', 'string', 'max:255']]);
 

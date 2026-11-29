@@ -2,7 +2,7 @@
   "name": "module-maintenance-customers-and-sites-api",
   "display_name": "Maintenance Customers and Sites API",
   "description": "Sanctum-protected API adapter for customers, contacts, sites, locations, hazards, access details, and service windows.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "presentation",
   "provider": "Liberu\\Modules\\Maintenance\\CustomersAndSites\\Api\\CustomersAndSitesApiServiceProvider",
   "requires": {

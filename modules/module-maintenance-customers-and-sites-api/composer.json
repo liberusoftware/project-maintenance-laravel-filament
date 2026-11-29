@@ -26,5 +26,5 @@
       "provider": "Liberu\\Modules\\Maintenance\\CustomersAndSites\\Api\\CustomersAndSitesApiServiceProvider"
     }
   },
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

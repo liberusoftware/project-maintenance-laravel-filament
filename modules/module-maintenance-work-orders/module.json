@@ -2,7 +2,7 @@
   "name": "module-maintenance-work-orders",
   "display_name": "Maintenance Work Orders",
   "description": "Tenant-scoped requests, jobs, tasks, status transitions, dependencies, notes, evidence, and completion.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "capability",
   "provider": "Liberu\\Modules\\Maintenance\\WorkOrders\\WorkOrdersServiceProvider",
   "requires": {
