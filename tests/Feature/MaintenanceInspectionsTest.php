@@ -120,7 +120,9 @@ it('records signatures and issues certificates only for completed passing inspec
     $token = $user->createToken('inspection-certificates-test')->plainTextToken;
     $inspection = app(CreateInspection::class)->handle($team->id, ['title' => 'Pressure test']);
     expect($user->fresh()->currentTeam?->id)->toBe($team->id)->and($inspection->team_id)->toBe($team->id)->and($user->fresh()->can('update', $inspection))->toBeTrue();
-    $this->withToken($token)->postJson("/api/v1/maintenance/inspections/{$inspection->id}/sign", ['signature' => 'Tech sign'])->assertNotFound();
+    $this->withToken($token)->postJson("/api/v1/maintenance/inspections/{$inspection->id}/sign", ['signature' => 'Tech sign'])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('status');
     app(CompleteInspection::class)->handle($team->id, $inspection, 'pass');
     $this->withToken($token)->postJson("/api/v1/maintenance/inspections/{$inspection->id}/sign", ['signature' => 'Tech sign'])->assertOk()->assertJsonPath('data.attributes.signature', 'Tech sign');
     $this->withToken($token)->postJson("/api/v1/maintenance/inspections/{$inspection->id}/certificate", ['certificate' => 'CERT-100'])->assertOk()->assertJsonPath('data.attributes.certificate', 'CERT-100');

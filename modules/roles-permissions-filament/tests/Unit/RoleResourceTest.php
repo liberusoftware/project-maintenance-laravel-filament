@@ -15,9 +15,8 @@ use Liberu\Foundation\RolesPermissionsFilament\Resources\RoleResource\Pages\Edit
 use Liberu\Foundation\RolesPermissionsFilament\Resources\RoleResource\Pages\ListRoles;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Role as SpatieRole;
-use Tests\TestCase;
 
-uses(TestCase::class, RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 beforeEach(function () {
     config(['permissions' => [

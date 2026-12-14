@@ -9708,16 +9708,16 @@
         },
         {
             "name": "liberusoftware/roles-permissions-filament",
-            "version": "1.8.3",
+            "version": "1.8.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-roles-permissions-filament.git",
-                "reference": "1c025c7efb3e1311cd0bb76432de29f6c6bd2194"
+                "reference": "31c7c3594c03322021a6844ae8c5ade5fd3cc28d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-roles-permissions-filament/zipball/1c025c7efb3e1311cd0bb76432de29f6c6bd2194",
-                "reference": "1c025c7efb3e1311cd0bb76432de29f6c6bd2194",
+                "url": "https://api.github.com/repos/liberusoftware/module-roles-permissions-filament/zipball/31c7c3594c03322021a6844ae8c5ade5fd3cc28d",
+                "reference": "31c7c3594c03322021a6844ae8c5ade5fd3cc28d",
                 "shasum": ""
             },
             "require": {
@@ -9748,9 +9748,9 @@
             "description": "Filament Shield presentation adapter for Liberu authorization.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-roles-permissions-filament/issues",
-                "source": "https://github.com/liberusoftware/module-roles-permissions-filament/tree/v1.8.3"
+                "source": "https://github.com/liberusoftware/module-roles-permissions-filament/tree/v1.8.4"
             },
-            "time": "2026-12-14T12:47:05+00:00"
+            "time": "2026-12-14T12:57:24+00:00"
         },
         {
             "name": "liberusoftware/scheduler-queues",
