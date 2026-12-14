@@ -6288,21 +6288,21 @@
         },
         {
             "name": "liberusoftware/identity-socialstream",
-            "version": "1.10.1",
+            "version": "1.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/liberusoftware/module-identity-socialstream.git",
-                "reference": "643a88f5d6bb0928b796f7dabb0e078b1ed32c92"
+                "reference": "196631721980b20ee296b997ab8dfaed790858ae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/liberusoftware/module-identity-socialstream/zipball/643a88f5d6bb0928b796f7dabb0e078b1ed32c92",
-                "reference": "643a88f5d6bb0928b796f7dabb0e078b1ed32c92",
+                "url": "https://api.github.com/repos/liberusoftware/module-identity-socialstream/zipball/196631721980b20ee296b997ab8dfaed790858ae",
+                "reference": "196631721980b20ee296b997ab8dfaed790858ae",
                 "shasum": ""
             },
             "require": {
                 "bursteri/socialstream": "^7.0.0",
-                "laravel/socialite": "^5.31.0",
+                "laravel/socialite": "^5.30",
                 "liberusoftware/identity-core": "^1.0",
                 "liberusoftware/module-manager": "^1.0",
                 "liberusoftware/organizations-teams": "^1.0",
@@ -6331,9 +6331,9 @@
             "description": "Socialstream/Socialite identity-linking provider adapter.",
             "support": {
                 "issues": "https://github.com/liberusoftware/module-identity-socialstream/issues",
-                "source": "https://github.com/liberusoftware/module-identity-socialstream/tree/v1.10.1"
+                "source": "https://github.com/liberusoftware/module-identity-socialstream/tree/v1.11.0"
             },
-            "time": "2026-11-27T07:16:33+00:00"
+            "time": "2026-12-14T11:48:54+00:00"
         },
         {
             "name": "liberusoftware/import-export",

@@ -3,11 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Contracts\Support\Responsable;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use JoelButcher\Socialstream\Contracts\AuthenticatesOAuthCallback;
 use JoelButcher\Socialstream\Events\NewOAuthRegistration;
 use JoelButcher\Socialstream\Features;
@@ -17,7 +19,6 @@ use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\InvalidStateException;
 use Laravel\Socialite\Two\User as SocialiteUser;
-use Liberu\Accounting\Erp\Models\User;
 use Liberu\Foundation\Identity\Jobs\SyncNewUserToCrm;
 use Liberu\Foundation\Identity\Socialstream\Actions\CreateConnectedAccount;
 use Liberu\Foundation\Identity\Socialstream\Actions\CreateUserFromProvider;
@@ -34,6 +35,7 @@ use Liberu\Foundation\Identity\Socialstream\Listeners\SyncNewOAuthUserToCrm;
 use Liberu\Foundation\Identity\Socialstream\Models\ConnectedAccount;
 use Liberu\Foundation\Identity\Socialstream\Policies\ConnectedAccountPolicy;
 use Liberu\Foundation\Identity\Socialstream\Providers\SocialstreamServiceProvider;
+use Liberu\PackageTestbench\TestUser;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
@@ -93,7 +95,27 @@ it('covers CreateConnectedAccount, UpdateConnectedAccount, CreateUserFromProvide
     expect(fn () => $createAccount->create(new stdClass(), 'google', $providerUser))
         ->toThrow(InvalidArgumentException::class, 'Connected accounts require an Eloquent user model.');
 
-    $user = User::factory()->create();
+    Schema::create('users', function (Blueprint $table): void {
+        $table->id();
+        $table->string('name');
+        $table->string('email')->unique();
+        $table->string('password')->nullable();
+        $table->string('remember_token')->nullable();
+        $table->timestamp('email_verified_at')->nullable();
+        $table->string('profile_photo_path')->nullable();
+        $table->timestamps();
+    });
+    Schema::create('teams', function (Blueprint $table): void {
+        $table->id();
+        $table->foreignId('user_id');
+        $table->string('name');
+        $table->boolean('personal_team');
+        $table->timestamp('archived_at')->nullable();
+        $table->timestamps();
+    });
+    (require dirname(__DIR__, 2).'/database/migrations/2026_06_29_123955_create_connected_accounts_table.php')->up();
+
+    $user = TestUser::factory()->create();
     $account = $createAccount->create($user, 'Google', $providerUser);
 
     expect($account)->toBeInstanceOf(ConnectedAccount::class)

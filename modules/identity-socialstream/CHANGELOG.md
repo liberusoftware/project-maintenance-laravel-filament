@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.0 - 2026-12-14
+
+- Support Laravel Socialite 5.30 and later, preserving compatibility with consumers that need
+  PHPseclib 3 based integrations.
+
 ## 1.2.2 - 2026-08-06
 
 - Split CI into the three workflows `CONFORMANCE.md` §3.9 asks for, rather than one calling all

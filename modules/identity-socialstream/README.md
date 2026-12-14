@@ -28,7 +28,7 @@ Social provider redirects, callbacks, identity linking, protected credentials, a
 |---|---|
 | `php` | `^8.5` |
 | `bursteri/socialstream` | `^7.0` |
-| `laravel/socialite` | `^5.0` |
+| `laravel/socialite` | `^5.30` |
 | `liberusoftware/identity` | `^1.0` |
 | `liberusoftware/module-manager` | `^1.0` |
 | `liberusoftware/organizations-teams` | `^1.0` |
