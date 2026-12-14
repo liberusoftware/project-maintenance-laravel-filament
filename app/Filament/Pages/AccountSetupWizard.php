@@ -42,7 +42,7 @@ final class AccountSetupWizard extends Page implements HasForms
         $settings = $team === null ? [] : ($team->settings ?? []);
 
         $this->form->fill([
-            'team_name' => $team?->name,
+            'team_name' => $team?->getAttribute('name'),
             'timezone' => $settings['timezone'] ?? 'UTC',
             'workflow' => $settings['workflow'] ?? 'maintenance',
             'oauth_provider' => $settings['oauth_provider'] ?? null,

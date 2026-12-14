@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-uses(TestCase::class, RefreshDatabase::class);
-
 use Filament\Actions\CreateAction;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
@@ -23,6 +21,8 @@ use Liberu\Foundation\RolesPermissionsFilament\RolesPermissionsFilamentServicePr
 use Spatie\Permission\Models\Role as SpatieRole;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
+
+uses(TestCase::class, RefreshDatabase::class);
 
 function makePrivilegedTestActor(bool $superAdmin): Authenticatable
 {
