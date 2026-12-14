@@ -105,11 +105,11 @@
   },
   "liberusoftware/identity-socialstream": {
     "path": "modules/identity-socialstream",
-    "reference": "643a88f5d6bb0928b796f7dabb0e078b1ed32c92",
+    "reference": "196631721980b20ee296b997ab8dfaed790858ae",
     "repository": "https://github.com/liberusoftware/module-identity-socialstream",
-    "source_signature": "c142a0015e9bb48e07b0c8de847440720f1caae3710473ba5702e8591ad967ee",
-    "source_tree": "cc6236c2fb885b08f36b354f7de9d17762fcdad2",
-    "version": "1.10.1"
+    "source_signature": "e3720009b0b8703884ee854b845a849fcaa2a96b83c2780ace8f72352dde710d",
+    "source_tree": "faf21f396da8e84cea7129512a5a69cdfb912647",
+    "version": "1.11.0"
   },
   "liberusoftware/import-export": {
     "path": "modules/import-export",
