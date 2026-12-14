@@ -20,9 +20,8 @@ use Liberu\Foundation\RolesPermissionsFilament\RolesPermissionsFilamentPlugin;
 use Liberu\Foundation\RolesPermissionsFilament\RolesPermissionsFilamentServiceProvider;
 use Spatie\Permission\Models\Role as SpatieRole;
 use Symfony\Component\HttpKernel\Exception\HttpException;
-use Tests\TestCase;
 
-uses(TestCase::class, RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 function makePrivilegedTestActor(bool $superAdmin): Authenticatable
 {
