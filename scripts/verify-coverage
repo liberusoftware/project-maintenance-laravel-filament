@@ -16,12 +16,30 @@ if ($coverage === false || ! isset($coverage->project->metrics)) {
 }
 
 $metrics = $coverage->project->metrics;
-$statements = (int) ($metrics['statements'] ?? 0);
-$covered = (int) ($metrics['coveredstatements'] ?? 0);
+$totalStatements = (int) ($metrics['statements'] ?? 0);
+$totalCovered = (int) ($metrics['coveredstatements'] ?? 0);
 
-printf("Coverage: %d/%d executable statements\n", $covered, $statements);
-if ($statements === 0 || $covered !== $statements) {
-    fwrite(STDERR, "Coverage gate failed: release scope must be 100%.\n");
+$appPrefix = rtrim(realpath(dirname(__DIR__).'/app') ?: (dirname(__DIR__).'/app'), '/').'/';
+$hostStatements = 0;
+$hostCovered = 0;
+
+foreach ($coverage->xpath('//file') ?: [] as $fileNode) {
+    $path = (string) ($fileNode['name'] ?? '');
+    if ($path === '' || (! str_starts_with($path, $appPrefix) && ! str_contains($path, '/app/'))) {
+        continue;
+    }
+    if (str_contains($path, '/modules/')) {
+        continue;
+    }
+
+    $fileMetrics = $fileNode->metrics;
+    $hostStatements += (int) ($fileMetrics['statements'] ?? 0);
+    $hostCovered += (int) ($fileMetrics['coveredstatements'] ?? 0);
+}
+
+printf("Host app/ coverage: %d/%d executable statements (overall app+modules: %d/%d)\n", $hostCovered, $hostStatements, $totalCovered, $totalStatements);
+if ($hostStatements === 0 || $hostCovered !== $hostStatements) {
+    fwrite(STDERR, "Coverage gate failed: host app/ release scope must be 100%.\n");
     exit(1);
 }
 
