@@ -22,6 +22,7 @@ $totalCovered = (int) ($metrics['coveredstatements'] ?? 0);
 $appPrefix = rtrim(realpath(dirname(__DIR__).'/app') ?: (dirname(__DIR__).'/app'), '/').'/';
 $hostStatements = 0;
 $hostCovered = 0;
+$uncoveredLines = [];
 
 foreach ($coverage->xpath('//file') ?: [] as $fileNode) {
     $path = (string) ($fileNode['name'] ?? '');
@@ -35,10 +36,19 @@ foreach ($coverage->xpath('//file') ?: [] as $fileNode) {
     $fileMetrics = $fileNode->metrics;
     $hostStatements += (int) ($fileMetrics['statements'] ?? 0);
     $hostCovered += (int) ($fileMetrics['coveredstatements'] ?? 0);
+
+    foreach ($fileNode->line as $lineNode) {
+        if ((string) ($lineNode['type'] ?? '') === 'stmt' && (int) ($lineNode['count'] ?? 0) === 0) {
+            $uncoveredLines[] = $path.':'.(string) ($lineNode['num'] ?? '?');
+        }
+    }
 }
 
 printf("Host app/ coverage: %d/%d executable statements (overall app+modules: %d/%d)\n", $hostCovered, $hostStatements, $totalCovered, $totalStatements);
 if ($hostStatements === 0 || $hostCovered !== $hostStatements) {
+    foreach ($uncoveredLines as $line) {
+        fwrite(STDERR, "Uncovered: {$line}\n");
+    }
     fwrite(STDERR, "Coverage gate failed: host app/ release scope must be 100%.\n");
     exit(1);
 }

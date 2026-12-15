@@ -29,6 +29,10 @@ it('exposes owned and member teams as Filament tenants', function () {
     // A non-owner member must still see the team as a tenant, or they get locked out.
     expect($member->fresh()->getTenants(Filament::getPanel('admin'))->pluck('id'))
         ->toContain($team->id)
+        ->and($member->fresh()->canAccessTenant($team))
+        ->toBeTrue()
+        ->and($member->fresh()->canAccessTenant($owner))
+        ->toBeFalse()
         ->and($member->fresh()->getDefaultTenant(Filament::getPanel('admin'))->getKey())
         ->toBe($team->id);
 });

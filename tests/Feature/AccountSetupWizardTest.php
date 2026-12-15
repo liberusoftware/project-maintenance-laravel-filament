@@ -52,3 +52,13 @@ it('saves workspace settings and marks onboarding complete', function () {
         ])
         ->and($user->refresh()->onboarding_completed_at)->toBeInstanceOf(Carbon::class);
 });
+
+it('handles unauthenticated access and mounts cleanly without a signed-in user', function () {
+    auth()->logout();
+
+    expect(AccountSetupWizard::canAccess())->toBeFalse();
+
+    $wizard = new AccountSetupWizard();
+    $team = Closure::bind(fn (): ?Team => $this->team(), $wizard, AccountSetupWizard::class)();
+    expect($team)->toBeNull();
+});
