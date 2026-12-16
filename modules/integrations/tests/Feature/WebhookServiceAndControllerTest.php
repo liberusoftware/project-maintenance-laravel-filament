@@ -6,7 +6,6 @@ namespace Liberu\Foundation\Integrations\Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
@@ -56,14 +55,12 @@ class WebhookServiceAndControllerTest extends TestCase
         ]);
 
         // HTTP failure delivery
-        Http::swap(new Factory());
         Http::fake(['https://hooks.example.com/events' => Http::response('fail', 500)]);
         $this->assertFalse($service->send($updated->fresh(), 'contact.created', ['id' => 2]));
         $this->assertSame(1, $updated->fresh()->failure_count);
 
         // Exception delivery + auto-disable at 10 failures + null secret sign branch
         $updated->update(['failure_count' => 9, 'secret' => null]);
-        Http::swap(new Factory());
         Http::fake(fn () => throw new RuntimeException('network timeout'));
         $this->assertFalse($service->send($updated->fresh(), 'contact.created', ['id' => 3]));
         $this->assertFalse($updated->fresh()->is_active);

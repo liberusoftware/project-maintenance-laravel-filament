@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Permissions;
 
+use App\Models\Team;
 use App\Models\User;
 use DateTimeImmutable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +13,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Liberu\Foundation\Organizations\Models\Team;
 use Liberu\Foundation\RolesPermissions\Contracts\PrivilegedActor;
 use Liberu\Foundation\RolesPermissions\Enums\Role as RoleEnum;
 use Liberu\Foundation\RolesPermissions\Models\Role as CustomRoleModel;

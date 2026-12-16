@@ -12,7 +12,7 @@ use Liberu\Foundation\UsersRoles\Models\User;
 use Liberu\Foundation\UsersRoles\Policies\UserPolicy;
 use Liberu\Foundation\UsersRoles\UsersRolesServiceProvider;
 
-it('loads migrations via DatabaseServiceProvider and registers UserPolicy via UsersRolesServiceProvider', function (): void {
+it('loads migrations via DatabaseServiceProvider and registers UserPolicy via UsersRolesServiceProvider', function () {
     $dbProvider = new DatabaseServiceProvider(app());
     $dbProvider->boot();
 
@@ -25,7 +25,7 @@ it('loads migrations via DatabaseServiceProvider and registers UserPolicy via Us
     expect(Gate::getPolicyFor($customUserClass::class))->toBeInstanceOf(UserPolicy::class);
 });
 
-it('builds user attributes and unverified state with UserFactory', function (): void {
+it('builds user attributes and unverified state with UserFactory', function () {
     config()->set('auth.providers.users.model', User::class);
 
     $factory = UserFactory::new();
@@ -41,7 +41,7 @@ it('builds user attributes and unverified state with UserFactory', function (): 
         ->and($unverified->email_verified_at)->toBeNull();
 });
 
-it('delegates all UserPolicy abilities to user permissions', function (): void {
+it('delegates all UserPolicy abilities to user permissions', function () {
     $policy = new UserPolicy();
 
     $allowed = new class() extends AuthUser
@@ -78,18 +78,18 @@ it('delegates all UserPolicy abilities to user permissions', function (): void {
     expect($allowed->checked)->toBe(array_values($methods));
 });
 
-it('checks roles across teams via HasUserRoles and UserRoleLookup', function (): void {
+it('checks roles across teams via HasUserRoles and UserRoleLookup', function () {
     config()->set([
         'permission.table_names.roles' => 'coverage_roles',
         'permission.table_names.model_has_roles' => 'coverage_model_has_roles',
     ]);
 
-    Schema::create('coverage_roles', function (Blueprint $table): void {
+    Schema::create('coverage_roles', function (Blueprint $table) {
         $table->id();
         $table->string('name');
     });
 
-    Schema::create('coverage_model_has_roles', function (Blueprint $table): void {
+    Schema::create('coverage_model_has_roles', function (Blueprint $table) {
         $table->unsignedBigInteger('role_id');
         $table->string('model_type');
         $table->unsignedBigInteger('model_id');

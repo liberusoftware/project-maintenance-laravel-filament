@@ -5,21 +5,8 @@ namespace Liberu\Foundation\Integrations\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 use Liberu\Foundation\Organizations\Traits\IsTenantModel;
 
-/**
- * @property int $id
- * @property string $name
- * @property string $url
- * @property array<int, string> $events
- * @property string|null $secret
- * @property bool $is_active
- * @property int|null $team_id
- * @property int|null $user_id
- * @property int $failure_count
- * @property Carbon|null $last_triggered_at
- */
 class Webhook extends Model
 {
     use HasFactory;

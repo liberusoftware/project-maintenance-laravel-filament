@@ -195,16 +195,14 @@ it('deletes users and associated resources and rejects non-user models', functio
         ->toThrow(InvalidArgumentException::class, 'Only Laravel user models can be deleted.');
 
     $log = [];
-    $makeDeletable = static function (string $tag) use (&$log): object {
-        return new class($tag, $log)
-        {
-            public function __construct(private string $tag, private array &$log) {}
+    $makeDeletable = static fn (string $tag) => new class($tag, $log)
+    {
+        public function __construct(private string $tag, private array &$log) {}
 
-            public function delete(): void
-            {
-                $this->log[] = $this->tag;
-            }
-        };
+        public function delete(): void
+        {
+            $this->log[] = $this->tag;
+        }
     };
 
     $user = new class($makeDeletable('account'), $makeDeletable('token'), $log) extends User

@@ -20,15 +20,15 @@ it('normalizes customer identifiers and delivers events to Meta destination', fu
     $event = new AnalyticsEvent(
         id: 'evt-meta-1',
         name: 'Purchase',
-        sequence: '10',
+        subjectId: '10',
         occurredAt: new DateTimeImmutable('@1700000100'),
         source: 'checkout',
-        anonymousId: null,
-        userId: null,
+        actorId: null,
         sessionId: null,
+        tenantId: null,
         locale: 'en',
         currency: 'USD',
-        consentCategory: 'analytics',
+        channel: 'analytics',
         properties: ['value' => 99.5],
     );
 

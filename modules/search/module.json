@@ -3,7 +3,7 @@
   "name": "search",
   "display_name": "Search",
   "description": "Authorized search queries, filters, pagination, and replaceable model configuration.",
-  "version": "1.9.2",
+  "version": "1.9.1",
   "category": "foundation",
   "provider": "Liberu\\Foundation\\Search\\SearchServiceProvider",
   "requires": {

@@ -36,7 +36,7 @@ class InviteTeamMember implements InvitesTeamMembers
             'token' => Str::random(64),
         ]);
 
-        Mail::to($email)->send(new TeamInvitation($invitation));
+        Mail::to($email)->send(new TeamInvitation($invitation, $role));
     }
 
     /**

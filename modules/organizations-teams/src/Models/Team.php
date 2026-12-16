@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Carbon;
 use Laravel\Jetstream\Events\TeamCreated;
 use Laravel\Jetstream\Events\TeamDeleted;
 use Laravel\Jetstream\Events\TeamUpdated;
@@ -17,12 +16,7 @@ use Liberu\Foundation\Organizations\Database\Factories\TeamFactory;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
-/**
- * @property int $id
- * @property string|null $stripe_id
- * @property bool $personal_team
- * @property Carbon|null $archived_at
- */
+/** @property string|null $stripe_id */
 class Team extends JetstreamTeam
 {
     /** @use HasFactory<TeamFactory> */

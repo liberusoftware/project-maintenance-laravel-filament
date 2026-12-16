@@ -4,21 +4,15 @@ namespace Liberu\Foundation\Integrations\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Liberu\Foundation\Organizations\Traits\IsTenantModel;
 
 /**
- * @property int $id
- * @property int|null $team_id
  * @property int|null $user_id
  * @property string $service_name
- * @property string|null $account_name
  * @property string|null $client_id
  * @property string|null $client_secret
  * @property string|null $access_token
- * @property string|null $refresh_token
- * @property Carbon|null $token_expires_at
- * @property array<string, mixed>|null $additional_settings
+ * @property array|null $additional_settings
  * @property bool $is_active
  */
 class OAuthConfiguration extends Model

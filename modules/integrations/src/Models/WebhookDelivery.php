@@ -7,15 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Liberu\Foundation\Organizations\Traits\IsTenantModel;
 
-/**
- * @property int $id
- * @property int $webhook_id
- * @property int|null $team_id
- * @property string $event
- * @property bool $success
- * @property int|null $status_code
- * @property string|null $error
- */
 class WebhookDelivery extends Model
 {
     use HasFactory;

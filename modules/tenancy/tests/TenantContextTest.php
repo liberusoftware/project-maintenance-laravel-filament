@@ -84,14 +84,14 @@ class TenantContextTest extends TestCase
 
     public function test_user_context_uses_the_current_team_relationship(): void
     {
-        $user = new class extends User
+        $user = new class() extends User
         {
             public function currentTeam(): BelongsTo
             {
                 return $this->belongsTo(Model::class);
             }
         };
-        $team = new class extends Model {};
+        $team = new class() extends Model {};
         $team->setAttribute('id', 23);
         $user->setRelation('currentTeam', $team);
 
@@ -100,7 +100,7 @@ class TenantContextTest extends TestCase
 
     public function test_user_without_team_support_has_no_context(): void
     {
-        $this->assertNull(TenantContext::forUser(new User));
+        $this->assertNull(TenantContext::forUser(new User()));
         $this->assertNull(TenantContext::forUser(null));
     }
 }

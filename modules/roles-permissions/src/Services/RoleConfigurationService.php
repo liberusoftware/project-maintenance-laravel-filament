@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Liberu\Foundation\RolesPermissions\Services;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -17,12 +17,12 @@ use Spatie\Permission\PermissionRegistrar;
 
 final class RoleConfigurationService
 {
-    public function canManageTeam(Model $actor, Model $team): bool
+    public function canManageTeam(User $actor, Model $team): bool
     {
-        if ($this->isSuperAdmin($actor) || $this->ownsTeam($actor, $team)) {
+        if ($actor->isSuperAdmin() || $actor->ownsTeam($team)) {
             return true;
         }
-        if (! $this->belongsToTeam($actor, $team)) {
+        if (! $actor->belongsToTeam($team)) {
             return false;
         }
 
@@ -32,7 +32,7 @@ final class RoleConfigurationService
             ->where('roles.guard_name', 'web')->where('roles.name', Role::Admin->value)->exists();
     }
 
-    public function save(Model $actor, ?Model $team, array $input, ?SpatieRole $role = null): SpatieRole
+    public function save(User $actor, ?Model $team, array $input, ?SpatieRole $role = null): SpatieRole
     {
         $this->authorize($actor, $team, $role);
         $input['name'] = is_string($input['name'] ?? null) ? trim($input['name']) : ($input['name'] ?? null);
@@ -76,7 +76,7 @@ final class RoleConfigurationService
         });
     }
 
-    public function delete(Model $actor, ?Model $team, SpatieRole $role): void
+    public function delete(User $actor, ?Model $team, SpatieRole $role): void
     {
         $this->authorize($actor, $team, $role);
         abort_if(in_array($role->name, Role::values(), true), 403, 'System roles cannot be deleted.');
@@ -91,55 +91,30 @@ final class RoleConfigurationService
         });
     }
 
-    private function authorize(Model $actor, ?Model $team, ?SpatieRole $role): void
+    private function authorize(User $actor, ?Model $team, ?SpatieRole $role): void
     {
-        abort_unless($team === null ? $this->isSuperAdmin($actor) : $this->canManageTeam($actor, $team), 403);
+        abort_unless($team === null ? $actor->isSuperAdmin() : $this->canManageTeam($actor, $team), 403);
         if ($role !== null) {
             abort_unless($role->guard_name === 'web' && ($team === null ? $role->getAttribute('team_id') === null : (int) $role->getAttribute('team_id') === (int) $team->getKey()), 403);
             abort_if(mb_strtolower($role->name) === Role::SuperAdmin->value, 403, 'The platform super administrator role is protected.');
         }
     }
 
-    private function isSuperAdmin(Model $actor): bool
-    {
-        return method_exists($actor, 'isSuperAdmin') && (bool) $actor->isSuperAdmin();
-    }
-
-    private function ownsTeam(Model $actor, Model $team): bool
-    {
-        return method_exists($actor, 'ownsTeam') && (bool) $actor->ownsTeam($team);
-    }
-
-    private function belongsToTeam(Model $actor, Model $team): bool
-    {
-        return method_exists($actor, 'belongsToTeam') && (bool) $actor->belongsToTeam($team);
-    }
-
-    private function audit(Model $actor, ?Model $team, SpatieRole $role, string $event, array $changes): void
+    private function audit(User $actor, ?Model $team, SpatieRole $role, string $event, array $changes): void
     {
         // Preserve a null platform scope instead of invoking the model's tenant-stamping hook.
-        $actionName = ($team === null ? 'platform.role_' : 'team.role_').$event;
-        $columns = array_flip(Schema::getColumnListing('audit_logs'));
-        $values = [
+        DB::table('audit_logs')->insert([
             'user_id' => $actor->getKey(),
             'team_id' => $team?->getKey(),
-            // Foundation audit schema.
-            'event' => $actionName,
-            'old_values' => isset($changes['before']) ? json_encode($changes['before'], JSON_THROW_ON_ERROR) : null,
-            'new_values' => json_encode($changes['after'] ?? $changes, JSON_THROW_ON_ERROR),
-            'user_agent' => request()->userAgent(),
-            // Legacy CRM audit schema.
-            'action' => $actionName,
-            'description' => 'Role '.$role->name.' '.$event,
-            'changes' => json_encode($changes, JSON_THROW_ON_ERROR),
-            // Shared columns.
+            'event' => ($team === null ? 'platform.role_' : 'team.role_').$event,
             'auditable_type' => $role->getMorphClass(),
             'auditable_id' => $role->getKey(),
+            'old_values' => isset($changes['before']) ? json_encode($changes['before'], JSON_THROW_ON_ERROR) : null,
+            'new_values' => json_encode($changes['after'] ?? $changes, JSON_THROW_ON_ERROR),
             'ip_address' => request()->ip() ?? '0.0.0.0',
+            'user_agent' => request()->userAgent(),
             'created_at' => now(),
             'updated_at' => now(),
-        ];
-
-        DB::table('audit_logs')->insert(array_intersect_key($values, $columns));
+        ]);
     }
 }

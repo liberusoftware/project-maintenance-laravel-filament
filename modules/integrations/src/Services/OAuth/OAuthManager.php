@@ -2,11 +2,11 @@
 
 namespace Liberu\Foundation\Integrations\Services\OAuth;
 
+use App\Models\ConnectedAccount;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Liberu\Foundation\Identity\Socialstream\Models\ConnectedAccount;
 use Liberu\Foundation\Integrations\Models\OAuthConfiguration;
 
 class OAuthManager

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Models\LiveChat;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Liberu\CRM\ChatAndBots\Models\LiveChat;
 
 class LiveChatFactory extends Factory
 {

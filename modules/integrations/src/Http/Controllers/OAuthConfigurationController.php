@@ -2,6 +2,8 @@
 
 namespace Liberu\Foundation\Integrations\Http\Controllers;
 
+use App\Services\Marketing\PlatformConfiguration;
+use App\Services\Marketing\WorkspaceAccess;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -96,10 +98,8 @@ class OAuthConfigurationController extends Controller
             'additional_settings' => 'nullable|array',
         ]);
 
-        $authUser = Auth::user();
-        $team = $authUser?->getAttribute('currentTeam');
-        $workspaceAccessClass = 'Liberu\\CRM\\MarketingResources\\Services\\WorkspaceAccess';
-        abort_unless($team && (! class_exists($workspaceAccessClass) || app($workspaceAccessClass)->canManage($authUser, $team)), 403);
+        $team = Auth::user()->currentTeam;
+        abort_unless($team && app(WorkspaceAccess::class)->canManage(Auth::user(), $team), 403);
         $config = new OAuthConfiguration($validated);
         $config->setAttribute('team_id', $team->getKey());
         $config->user_id = Auth::id();
@@ -114,24 +114,20 @@ class OAuthConfigurationController extends Controller
     public function authenticate($service, $configId)
     {
         $config = OAuthConfiguration::query()->whereKey($configId)->where('team_id', Auth::user()->getAttribute('current_team_id'))->where('user_id', Auth::id())->where('service_name', $service)->firstOrFail();
-        $platformConfigClass = 'Liberu\\CRM\\MarketingResources\\Services\\PlatformConfiguration';
-        $platform = class_exists($platformConfigClass) ? app($platformConfigClass) : null;
         if (in_array($service, ['facebook', 'instagram', 'linkedin', 'twitter', 'youtube'], true)) {
-            $provider = $platform !== null
-                ? $platform->provider()
-                : (in_array(config('services.zernio.mode'), ['zernio', 'preferred'], true) ? 'zernio' : 'direct');
-            abort_unless($provider === 'direct', 422);
+            abort_unless(app(PlatformConfiguration::class)->provider() === 'direct', 422);
         }
         session(['oauth_config_id' => $configId, 'oauth_config_service' => $service]);
 
         $driver = $this->serviceToDriver[$service] ?? $service;
 
         try {
+            $platform = app(PlatformConfiguration::class);
             $credentialProvider = match ($service) {
                 'instagram' => 'facebook', 'youtube', 'google', 'gmail' => 'google', 'outlook', 'microsoft365' => 'microsoft', default => $service
             };
-            $clientId = $platform?->credential($credentialProvider.'_client_id');
-            $clientSecret = $platform?->credential($credentialProvider.'_client_secret');
+            $clientId = $platform->credential($credentialProvider.'_client_id');
+            $clientSecret = $platform->credential($credentialProvider.'_client_secret');
             if ($clientId && $clientSecret) {
                 config(['services.'.$driver.'.client_id' => $clientId, 'services.'.$driver.'.client_secret' => $clientSecret]);
             }
@@ -165,12 +161,11 @@ class OAuthConfigurationController extends Controller
             $config = OAuthConfiguration::query()->whereKey($configId)->where('user_id', Auth::id())->where('team_id', Auth::user()->getAttribute('current_team_id'))->where('service_name', $service)->firstOrFail();
 
             $driver = $this->serviceToDriver[$service] ?? $service;
-            $platformConfigClass = 'Liberu\\CRM\\MarketingResources\\Services\\PlatformConfiguration';
-            $platform = class_exists($platformConfigClass) ? app($platformConfigClass) : null;
+            $platform = app(PlatformConfiguration::class);
             $credentialProvider = match ($service) {
                 'instagram' => 'facebook', 'youtube', 'google', 'gmail' => 'google', 'outlook', 'microsoft365' => 'microsoft', default => $service
             };
-            if ($platform !== null && $platform->credential($credentialProvider.'_client_id') && $platform->credential($credentialProvider.'_client_secret')) {
+            if ($platform->credential($credentialProvider.'_client_id') && $platform->credential($credentialProvider.'_client_secret')) {
                 config(['services.'.$driver.'.client_id' => $platform->credential($credentialProvider.'_client_id'), 'services.'.$driver.'.client_secret' => $platform->credential($credentialProvider.'_client_secret')]);
             }
             config(['services.'.$driver.'.redirect' => route('oauth.configurations.callback', ['service' => $service])]);

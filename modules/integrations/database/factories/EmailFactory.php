@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Models\Email;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Liberu\CRM\EmailProductivity\Models\Email;
 use Liberu\Foundation\Organizations\Models\Team;
 
 class EmailFactory extends Factory

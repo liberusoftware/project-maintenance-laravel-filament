@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
+use Liberu\Accounting\Erp\Models\User;
 use Liberu\Foundation\Profiles\Actions\UpdateProfile;
 use Liberu\Foundation\Profiles\Data\ProfileUpdate;
 use Liberu\Foundation\Profiles\ProfilesServiceProvider;
-use Liberu\PackageTestbench\TestUser as User;
 
 it('boots profiles service provider', function (): void {
     $provider = $this->app->register(ProfilesServiceProvider::class, force: true);
