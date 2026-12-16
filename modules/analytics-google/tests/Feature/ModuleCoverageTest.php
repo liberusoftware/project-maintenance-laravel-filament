@@ -14,15 +14,15 @@ it('maps and delivers analytics events to Google destination and validates event
     $event = new AnalyticsEvent(
         id: 'evt-google-1',
         name: 'invoice_paid',
-        subjectId: '42',
+        sequence: '42',
         occurredAt: new DateTimeImmutable('@1700000000'),
         source: 'billing',
-        actorId: null,
+        anonymousId: null,
+        userId: null,
         sessionId: null,
-        tenantId: null,
         locale: 'en',
         currency: 'GBP',
-        channel: 'analytics',
+        consentCategory: 'analytics',
         properties: ['amount' => 250],
     );
 

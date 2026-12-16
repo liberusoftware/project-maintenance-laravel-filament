@@ -15,6 +15,7 @@ use Liberu\Foundation\Search\Services\LocalSearchIndexer;
 use Liberu\Foundation\Search\Services\SearchService;
 
 it('covers IndexableRegistry, SearcherRegistry, LocalSearchIndexer, and SearchServiceProvider', function (): void {
+    $this->app->instance(IndexableRegistry::class, new IndexableRegistry());
     $provider = $this->app->register(SearchServiceProvider::class, force: true);
     $provider->boot();
 

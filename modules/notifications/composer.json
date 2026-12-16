@@ -19,7 +19,7 @@
       "name": "notifications"
     }
   },
-  "version": "1.5.2",
+  "version": "1.5.5",
   "autoload-dev": {
     "psr-4": {
       "Liberu\\Foundation\\Notifications\\Tests\\": "tests/"

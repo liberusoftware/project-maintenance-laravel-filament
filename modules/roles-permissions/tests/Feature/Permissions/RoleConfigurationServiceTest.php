@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Liberu\Foundation\Organizations\Models\Team;
 use Liberu\Foundation\RolesPermissions\Enums\Role as RoleEnum;
 use Liberu\Foundation\RolesPermissions\Services\RoleConfigurationService;
 use Liberu\Foundation\RolesPermissions\Support\PermissionCatalog;

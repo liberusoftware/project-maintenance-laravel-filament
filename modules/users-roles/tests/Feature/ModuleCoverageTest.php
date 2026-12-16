@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User as AuthUser;
+use Illuminate\Support\Facades\Schema;
 use Liberu\Foundation\UsersRoles\Database\Factories\UserFactory;
 use Liberu\Foundation\UsersRoles\DatabaseServiceProvider;
+use Liberu\Foundation\UsersRoles\Models\User;
 use Liberu\Foundation\UsersRoles\Policies\UserPolicy;
 use Liberu\Foundation\UsersRoles\Services\UserRoleLookup;
 use Liberu\Foundation\UsersRoles\UsersRolesServiceProvider;
@@ -13,6 +15,8 @@ use Liberu\Foundation\UsersRoles\UsersRolesServiceProvider;
 it('covers DatabaseServiceProvider, UsersRolesServiceProvider, UserFactory, HasUserRoles, UserRoleLookup, and UserPolicy', function (): void {
     $dbProvider = $this->app->register(DatabaseServiceProvider::class, force: true);
     $dbProvider->boot();
+
+    config()->set('auth.providers.users.model', User::class);
 
     $mainProvider = $this->app->register(UsersRolesServiceProvider::class, force: true);
     $mainProvider->boot();
@@ -26,7 +30,30 @@ it('covers DatabaseServiceProvider, UsersRolesServiceProvider, UserFactory, HasU
         ->and($unverifiedAttrs['email_verified_at'])->toBeNull();
 
     // HasUserRoles + UserRoleLookup edge cases
-    $user = User::factory()->create();
+    if (! Schema::hasTable('users')) {
+        $this->artisan('migrate')->assertSuccessful();
+    }
+
+    if (! Schema::hasTable('roles')) {
+        Schema::create('roles', function (Blueprint $table): void {
+            $table->id();
+            $table->string('name');
+        });
+    }
+
+    if (! Schema::hasTable('model_has_roles')) {
+        Schema::create('model_has_roles', function (Blueprint $table): void {
+            $table->unsignedBigInteger('role_id');
+            $table->string('model_type');
+            $table->unsignedBigInteger('model_id');
+        });
+    }
+
+    $user = User::unguarded(static fn (): User => User::query()->create([
+        'name' => 'Coverage User',
+        'email' => 'coverage@example.com',
+        'password' => 'secret',
+    ]));
     expect($user->authorizationIdentifier())->toBe($user->getKey())
         ->and($user->authorizationType())->toBe($user->getMorphClass())
         ->and($user->isSuperAdmin())->toBeFalse();

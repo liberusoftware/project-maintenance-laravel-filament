@@ -3,11 +3,11 @@
 use Liberu\Foundation\UsersRoles\Models\User;
 use Liberu\Foundation\UsersRoles\Services\UserRoleLookup;
 
-it('rejects an unsaved user without requiring a database connection', function () {
+it('rejects an unsaved user without requiring a database connection', function (): void {
     expect((new UserRoleLookup())->hasRoleInAnyTeam(new User(), 'super_admin'))->toBeFalse();
 });
 
-it('retains the concrete user identity for role assignments', function () {
+it('retains the concrete user identity for role assignments', function (): void {
     $user = (new User())->forceFill(['id' => 42]);
 
     expect($user->authorizationIdentifier())->toBe(42)

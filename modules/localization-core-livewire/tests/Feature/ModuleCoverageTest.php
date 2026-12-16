@@ -59,11 +59,16 @@ it('boots LocalizationLivewireServiceProvider and exercises LanguageSwitcher mou
     $this->actingAs($user);
     $safeUrl = url('/settings?tab=locale');
 
-    Livewire::withHeaders(['Referer' => $safeUrl])
-        ->test(LanguageSwitcher::class)
-        ->call('switchLanguage', 'fr')
-        ->assertSet('currentLocale', 'fr')
-        ->assertRedirect($safeUrl);
+    $component = Livewire::test(LanguageSwitcher::class);
+    $this->postJson(app('livewire')->getUpdateUri(), [
+        'components' => [[
+            'snapshot' => json_encode($component->snapshot, JSON_THROW_ON_ERROR),
+            'updates' => [],
+            'calls' => [['path' => '', 'method' => 'switchLanguage', 'params' => ['fr']]],
+        ]],
+    ], ['X-Livewire' => 'true', 'Referer' => $safeUrl])
+        ->assertSuccessful()
+        ->assertJsonPath('components.0.effects.redirect', $safeUrl);
 
     expect(Session::get('locale'))->toBe('fr')
         ->and($user->updatedLocale)->toBe('fr');

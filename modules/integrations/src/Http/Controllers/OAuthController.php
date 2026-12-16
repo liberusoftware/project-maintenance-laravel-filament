@@ -2,13 +2,13 @@
 
 namespace Liberu\Foundation\Integrations\Http\Controllers;
 
-use App\Models\ConnectedAccount;
 use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
+use Liberu\Foundation\Identity\Socialstream\Models\ConnectedAccount;
 use Liberu\Foundation\Integrations\Models\OAuthConfiguration;
 
 class OAuthController extends Controller

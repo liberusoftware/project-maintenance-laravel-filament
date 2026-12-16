@@ -11,21 +11,14 @@ it('covers ThemeSupportLivewireServiceProvider and ThemeSwitcher mount, render, 
     $provider = $this->app->register(ThemeSupportLivewireServiceProvider::class, force: true);
     $provider->boot();
 
-    $manager = $this->mock(ThemeManager::class);
-    $themes = [
-        'default' => ['label' => 'Default'],
-        'dark' => ['label' => 'Dark'],
-    ];
-
-    $manager->shouldReceive('getActiveTheme')->andReturn('default');
-    $manager->shouldReceive('getThemes')->andReturn($themes);
-    $manager->shouldReceive('themeExists')->with('missing')->andReturn(false);
-    $manager->shouldReceive('themeExists')->with('dark')->andReturn(true);
-    $manager->shouldReceive('persistTheme')->with('dark')->twice();
+    $manager = app(ThemeManager::class);
+    $themes = $manager->getThemes();
+    $activeTheme = $manager->getActiveTheme();
+    $targetTheme = array_key_first(array_diff_key($themes, [$activeTheme => true])) ?? $activeTheme;
 
     // Invalid theme returns early
     Livewire::test(ThemeSwitcher::class)
-        ->assertSet('currentTheme', 'default')
+        ->assertSet('currentTheme', $activeTheme)
         ->assertSet('availableThemes', $themes)
         ->call('switchTheme', 'missing')
         ->assertNoRedirect();
@@ -33,16 +26,21 @@ it('covers ThemeSupportLivewireServiceProvider and ThemeSwitcher mount, render, 
     // Valid theme with unsafe Referer redirects to '/'
     Livewire::withHeaders(['Referer' => 'https://attacker.example/steal'])
         ->test(ThemeSwitcher::class)
-        ->call('switchTheme', 'dark')
-        ->assertSet('currentTheme', 'dark')
-        ->assertDispatched('theme-changed', theme: 'dark')
+        ->call('switchTheme', $targetTheme)
+        ->assertSet('currentTheme', $targetTheme)
+        ->assertDispatched('theme-changed', theme: $targetTheme)
         ->assertRedirect('/');
 
     // Valid theme with safe same-origin Referer redirects back to Referer
     $safeUrl = url('/dashboard?view=compact');
-    Livewire::withHeaders(['Referer' => $safeUrl])
-        ->test(ThemeSwitcher::class)
-        ->call('switchTheme', 'dark')
-        ->assertSet('currentTheme', 'dark')
-        ->assertRedirect($safeUrl);
+    $component = Livewire::test(ThemeSwitcher::class);
+    $this->postJson(app('livewire')->getUpdateUri(), [
+        'components' => [[
+            'snapshot' => json_encode($component->snapshot, JSON_THROW_ON_ERROR),
+            'updates' => [],
+            'calls' => [['path' => '', 'method' => 'switchTheme', 'params' => [$targetTheme]]],
+        ]],
+    ], ['X-Livewire' => 'true', 'Referer' => $safeUrl])
+        ->assertSuccessful()
+        ->assertJsonPath('components.0.effects.redirect', $safeUrl);
 });

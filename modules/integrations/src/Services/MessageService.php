@@ -2,30 +2,29 @@
 
 namespace Liberu\Foundation\Integrations\Services;
 
-use App\Models\ConnectedAccount;
-use App\Models\Email;
-use Google_Client;
-use Google_Service_Gmail;
-use Google_Service_Gmail_Message;
 use InvalidArgumentException;
+use Liberu\Foundation\Identity\Socialstream\Models\ConnectedAccount;
 
 class MessageService
 {
-    protected Google_Client $gmailClient;
+    protected object $gmailClient;
 
-    protected Google_Service_Gmail $gmailService;
+    protected object $gmailService;
 
-    public function __construct(protected WhatsAppBusinessService $whatsappService, protected FacebookMessengerService $facebookMessengerService)
+    public function __construct(protected object $whatsappService, protected object $facebookMessengerService)
     {
-        $this->gmailClient = new Google_Client();
+        $clientClass = 'Google_Client';
+        $gmailClass = 'Google_Service_Gmail';
+
+        $this->gmailClient = new $clientClass();
         $this->gmailClient->setApplicationName(config('services.gmail.application_name'));
-        $this->gmailClient->setScopes(Google_Service_Gmail::GMAIL_MODIFY);
+        $this->gmailClient->setScopes(defined($gmailClass.'::GMAIL_MODIFY') ? constant($gmailClass.'::GMAIL_MODIFY') : 'https://www.googleapis.com/auth/gmail.modify');
         $this->gmailClient->setAuthConfig(config('services.gmail.credentials_path'));
         $this->gmailClient->setAccessType('offline');
 
         $this->gmailClient->setPrompt('select_account consent');
 
-        $this->gmailService = new Google_Service_Gmail($this->gmailClient);
+        $this->gmailService = new $gmailClass($this->gmailClient);
     }
 
     public function getUnreadMessages(): array
@@ -118,17 +117,20 @@ class MessageService
     protected function trackEmail($message, ConnectedAccount $account, $isSent = false)
     {
         $headers = $this->parseHeaders($message->getPayload()->getHeaders());
+        $emailClass = 'Liberu\\CRM\\EmailProductivity\\Models\\Email';
 
-        Email::create([
-            'message_id' => $message->getId(),
-            'sender' => $headers['From'] ?? '',
-            'recipient' => $headers['To'] ?? '',
-            'subject' => $headers['Subject'] ?? '',
-            'content' => $this->getEmailContent($message),
-            'timestamp' => $headers['Date'] ?? now(),
-            'is_sent' => $isSent,
-            'connected_account_id' => $account->id,
-        ]);
+        if (class_exists($emailClass)) {
+            $emailClass::create([
+                'message_id' => $message->getId(),
+                'sender' => $headers['From'] ?? '',
+                'recipient' => $headers['To'] ?? '',
+                'subject' => $headers['Subject'] ?? '',
+                'content' => $this->getEmailContent($message),
+                'timestamp' => $headers['Date'] ?? now(),
+                'is_sent' => $isSent,
+                'connected_account_id' => $account->id,
+            ]);
+        }
     }
 
     /**
@@ -171,12 +173,13 @@ class MessageService
         return '';
     }
 
-    protected function createReplyMessage($originalMessageId, $replyBody): Google_Service_Gmail_Message
+    protected function createReplyMessage($originalMessageId, $replyBody): object
     {
         $originalMessage = $this->gmailService->users_messages->get('me', $originalMessageId);
         $headers = $this->parseHeaders($originalMessage->getPayload()->getHeaders());
 
-        $replyMessage = new Google_Service_Gmail_Message();
+        $messageClass = 'Google_Service_Gmail_Message';
+        $replyMessage = new $messageClass();
         $rawMessageString = "From: me\r\n";
         $rawMessageString .= "To: {$headers['From']}\r\n";
         $rawMessageString .= 'Subject: Re: '.($headers['Subject'] ?? '')."\r\n";
