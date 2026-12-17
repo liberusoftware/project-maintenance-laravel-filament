@@ -6,7 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property string|null $stripe_status
+ * @property Carbon|null $trial_ends_at
+ * @property Carbon|null $ends_at
+ */
 class TeamSubscription extends Model
 {
     use HasFactory, SoftDeletes;

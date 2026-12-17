@@ -3,7 +3,7 @@
   "description": "Shared users, role lookup, user policies, and user factories.",
   "type": "liberu-module",
   "license": "MIT",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "require": {
     "php": "^8.5",
     "illuminate/auth": "^13.0",
@@ -17,14 +17,14 @@
       "Liberu\\Foundation\\UsersRoles\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Liberu\\Foundation\\UsersRoles\\Tests\\": "tests/"
+    }
+  },
   "extra": {
     "liberu": {
       "name": "users-roles"
-    },
-    "laravel": {
-      "providers": [
-        "Liberu\\Foundation\\UsersRoles\\UsersRolesServiceProvider"
-      ]
     }
   },
   "config": {

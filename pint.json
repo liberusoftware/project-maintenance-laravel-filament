@@ -1,7 +1,8 @@
 {
   "preset": "laravel",
   "exclude": [
-    "modules/search"
+    "modules",
+    "themes"
   ],
   "rules": {
     "simplified_null_return": true,

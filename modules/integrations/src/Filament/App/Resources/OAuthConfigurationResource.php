@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Liberu\Foundation\Integrations\Filament\App\Resources;
 
-use App\Filament\Concerns\EnforcesResourcePermissions;
-use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -26,11 +24,11 @@ use Liberu\Foundation\Integrations\Models\OAuthConfiguration;
 
 class OAuthConfigurationResource extends Resource
 {
-    use EnforcesResourcePermissions;
-
     public static function canViewAny(): bool
     {
-        return auth()->user() instanceof User && auth()->user()->isSuperAdmin();
+        $user = auth()->user();
+
+        return $user !== null && method_exists($user, 'isSuperAdmin') && (bool) $user->isSuperAdmin();
     }
 
     public static function getViewAnyAuthorizationResponse(): Response

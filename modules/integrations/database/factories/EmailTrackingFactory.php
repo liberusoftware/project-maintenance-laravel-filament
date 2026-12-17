@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Models\EmailTracking;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
+use Liberu\CRM\EmailProductivity\Models\EmailTracking;
 
 class EmailTrackingFactory extends Factory
 {
