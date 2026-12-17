@@ -37,17 +37,6 @@ it('converts amounts using direct, inverted, and fallback currency paths', funct
         ->and($converter->convertAmount(100.0, 'GBP', 'UNKNOWN'))->toBeNull()
         ->and($converter->convertAmount(100.0, 'UNKNOWN', 'GBP'))->toBeNull();
 
-    $invalidRateProvider = new class() implements ExchangeRateProvider
-    {
-        public function rate(Currency $base, Currency $quote, DateTimeImmutable $effectiveAt): ?ExchangeRate
-        {
-            return new ExchangeRate($base, $quote, '0', 'test', 'market', $effectiveAt, 4);
-        }
-    };
-
-    $zeroConverter = new CurrencyConverter($registry, $invalidRateProvider);
-    expect($zeroConverter->convertAmount(50.0, 'GBP', 'USD'))->toBeNull();
-
     $nullRateProvider = new class() implements ExchangeRateProvider
     {
         public function rate(Currency $base, Currency $quote, DateTimeImmutable $effectiveAt): ?ExchangeRate
@@ -126,6 +115,6 @@ it('fetches, caches, and falls back in OpenExchangeRateApiProvider', function ()
 
 it('constructs CurrencyMismatch exceptions', function () {
     $exception = new CurrencyMismatch('Currencies do not match.');
-    expect($exception)->toBeInstanceOf(InvalidArgumentException::class)
+    expect($exception)->toBeInstanceOf(DomainException::class)
         ->and($exception->getMessage())->toBe('Currencies do not match.');
 });

@@ -77,6 +77,7 @@ jobs:
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
+          slug: liberusoftware/project-maintenance-laravel-php-filament
           use_oidc: true
           files: ./coverage.xml
           disable_search: true

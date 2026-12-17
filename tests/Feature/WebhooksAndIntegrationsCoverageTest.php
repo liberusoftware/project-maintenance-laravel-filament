@@ -57,16 +57,21 @@ it('registers, rotates, queues, and delivers foundation webhooks', function () {
     $deliveries = WebhookDelivery::query()->orderBy('endpoint_id')->get();
     expect($deliveries)->toHaveCount(2);
 
-    // 200 response marks delivered.
-    Http::fake(['*' => Http::response('{"received":true}', 200)]);
+    // 200 response marks delivered; subsequent 500 responses mark failed with retry scheduled.
+    Http::fake([
+        '*' => Http::sequence()
+            ->push('{"received":true}', 200)
+            ->push('server error', 500)
+            ->push('server error', 500)
+            ->push('server error', 500),
+    ]);
+
     $delivered = $deliver->handle($deliveries[0]);
     expect($delivered->status)->toBe('delivered')
         ->and($delivered->attempts)->toBe(1)
         ->and($delivered->response_status)->toBe(200)
         ->and($delivered->next_attempt_at)->toBeNull();
 
-    // 500 response marks failed with retry scheduled.
-    Http::fake(['*' => Http::response('server error', 500)]);
     $failed = $deliver->handle($deliveries[1]);
     expect($failed->status)->toBe('failed')
         ->and($failed->attempts)->toBe(1)
@@ -118,8 +123,15 @@ it('registers, updates, signs, dispatches, and auto-disables integration webhook
         ->and($service->verifySignature($body, 'sha256=wrong', $rotated))->toBeFalse()
         ->and($service->verifySignature($body, '', ''))->toBeTrue();
 
+    // Sequence: 200 success, 502 failure, then thrown exception on 10th consecutive failure.
+    Http::fake([
+        'https://erp.example.test/webhook' => Http::sequence()
+            ->push('ok', 200)
+            ->push('bad gateway', 502)
+            ->whenEmpty(fn () => throw new RuntimeException('connection refused')),
+    ]);
+
     // Successful dispatch resets failure_count and logs delivery.
-    Http::fake(['https://erp.example.test/webhook' => Http::response('ok', 200)]);
     $service->dispatch('task.created', ['task_id' => 1]);
     $updated->refresh();
     expect($updated->failure_count)->toBe(0)
@@ -129,7 +141,6 @@ it('registers, updates, signs, dispatches, and auto-disables integration webhook
         ->and($updated->deliveries()->first()?->webhook->is($updated))->toBeTrue();
 
     // Failed HTTP response increments failure_count.
-    Http::fake(['https://erp.example.test/webhook' => Http::response('bad gateway', 502)]);
     expect($service->send($updated, 'task.created', ['task_id' => 2]))->toBeFalse();
     $updated->refresh();
     expect($updated->failure_count)->toBe(1)
@@ -137,7 +148,6 @@ it('registers, updates, signs, dispatches, and auto-disables integration webhook
 
     // 10th consecutive failure auto-disables the webhook.
     $updated->update(['failure_count' => 9]);
-    Http::fake(fn () => throw new RuntimeException('connection refused'));
     expect($service->send($updated, 'task.created', ['task_id' => 3]))->toBeFalse();
     $updated->refresh();
     expect($updated->failure_count)->toBe(10)
