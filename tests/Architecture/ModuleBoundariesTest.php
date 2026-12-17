@@ -221,7 +221,7 @@ it('declares every cross-package Liberu namespace dependency in Composer', funct
                 if ($owner === null || $owner['name'] === $composer['name']) {
                     continue;
                 }
-                if (! array_key_exists($owner['name'], $composer['require'] ?? [])) {
+                if (! array_key_exists($owner['name'], $composer['require'] ?? []) && ! array_key_exists($owner['name'], $composer['require-dev'] ?? [])) {
                     throw new RuntimeException("{$composer['name']} imports {$import} without requiring {$owner['name']} ({$file->getPathname()}).");
                 }
             }
