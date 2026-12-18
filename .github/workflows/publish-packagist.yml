@@ -11,5 +11,5 @@ permissions:
 jobs:
   publish:
     if: github.repository_owner == 'liberusoftware' && !github.event.repository.private
-    uses: liberusoftware/project-cms-laravel-php-filament/.github/workflows/publish-composer-application.yml@14e2c4426484b2a89c41a5fdf460a4cd61b55bea
+    uses: liberusoftware/project-cms-laravel-php-filament/.github/workflows/publish-composer-application.yml@39c69e99e4f605329060a6dd776a2c37c2893421
     secrets: inherit
